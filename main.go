@@ -8,6 +8,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"io/fs"
 	"net"
 	"net/http"
 	"os"
@@ -16,7 +17,7 @@ import (
 	"time"
 )
 
-//go:embed index.html fonts
+//go:embed docs
 var web embed.FS
 
 type doc = map[string]any
@@ -24,7 +25,7 @@ type state map[string]map[string]doc
 
 var (
 	mu   sync.Mutex
-	data = state{"pagamenti": {}, "categorie": {}}
+	data = state{"pagamenti": {}, "categorie": {}, "fisse": {}, "impostazioni": {}}
 	file string
 )
 
@@ -77,7 +78,8 @@ func save() error {
 
 func handler(key, host string, alive chan<- int) http.Handler {
 	m := http.NewServeMux()
-	m.Handle("GET /", http.FileServerFS(web))
+	site, _ := fs.Sub(web, "docs")
+	m.Handle("GET /", http.FileServerFS(site))
 	api := func(h http.HandlerFunc) http.HandlerFunc {
 		return func(w http.ResponseWriter, r *http.Request) {
 			if r.Header.Get("X-Key") != key {
@@ -93,31 +95,26 @@ func handler(key, host string, alive chan<- int) http.Handler {
 		w.Header().Set("Content-Type", "application/json")
 		_ = json.NewEncoder(w).Encode(data)
 	}))
-	m.HandleFunc("POST /api/{col}/{id}", api(func(w http.ResponseWriter, r *http.Request) {
-		var d doc
-		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<18)).Decode(&d); err != nil {
+	m.HandleFunc("PUT /api/data", api(func(w http.ResponseWriter, r *http.Request) {
+		n := state{}
+		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 64<<20)).Decode(&n); err != nil {
 			http.Error(w, "dati non validi", http.StatusBadRequest)
 			return
 		}
 		mu.Lock()
 		defer mu.Unlock()
-		c, id := data[r.PathValue("col")], r.PathValue("id")
-		if c == nil {
-			http.NotFound(w, r)
-			return
-		}
-		old, had := c[id]
-		if d == nil {
-			delete(c, id)
-		} else {
-			c[id] = d
-		}
-		if err := save(); err != nil {
-			if had {
-				c[id] = old
-			} else {
-				delete(c, id)
+		next := state{}
+		for k := range data {
+			if n[k] == nil {
+				http.Error(w, "dati incompleti", http.StatusBadRequest)
+				return
 			}
+			next[k] = n[k]
+		}
+		old := data
+		data = next
+		if err := save(); err != nil {
+			data = old
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 		}
 	}))

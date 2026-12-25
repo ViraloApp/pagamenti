@@ -43,7 +43,7 @@ func open(url, base string) error {
 				continue
 			}
 			if exec.Command(exe, "--app="+url, "--user-data-dir="+filepath.Join(base, "finestra"),
-				"--window-size=1120,860", "--no-first-run", "--no-default-browser-check", "--disable-background-mode").Start() == nil {
+				"--window-size=1240,900", "--no-first-run", "--no-default-browser-check", "--disable-background-mode").Start() == nil {
 				return nil
 			}
 		}

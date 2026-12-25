@@ -1,20 +1,21 @@
 # Pagamenti
 
-Programma per Windows che tiene traccia dei pagamenti inseriti a mano e li divide nelle categorie create da te.
+App per tenere traccia dei pagamenti inseriti a mano, dividerli in categorie e registrare da sole le spese fisse. La stessa app gira su telefono e come programma per Windows.
 
-- Uscite ed entrate, con totali e barre per categoria mese per mese
-- Categorie con parole chiave: "Netflix" finisce da solo in Abbonamenti
-- Correzione a mano, con l'opzione per ricordare la scelta
-- Ricerca, filtri, modifica, eliminazione con annulla, esportazione CSV
+- Totale animato, curva del mese, confronto con il mese scorso, ultimi 6 mesi, grafico per categoria
+- Categorie con parole chiave, icona e colore
+- Spese fisse: si registrano da sole ogni mese
+- Impostazioni: 6 temi, scuro/chiaro/auto, animazioni, budget, valuta, importi nascosti, copie, CSV
 
-## Dove stanno i dati
+## Dati
 
-In `%AppData%\Pagamenti\dati.json`, solo sul tuo PC. La versione precedente è in `dati.json.bak`. Nessun dato finisce in questo repository.
+Su telefono restano nel browser, su PC in `%AppData%\Pagamenti\dati.json`. Non si sincronizzano, ma il file di copia è lo stesso e si importa da una parte all'altra. Nessun dato finisce in questo repository.
 
-## Compilare
+## Struttura
 
-Serve Go 1.24 o successivo:
+- `docs/`: l'app, pubblicata con GitHub Pages
+- `*.go`: il programma per Windows, che apre la stessa app in una finestra
+
+## Compilare (Go 1.24+)
 
     go build -trimpath -ldflags "-s -w -H windowsgui" -o Pagamenti.exe .
-
-La finestra usa Microsoft Edge, già incluso in Windows (in alternativa Chrome).
