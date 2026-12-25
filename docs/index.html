@@ -18,6 +18,7 @@
     <div id="bud" hidden><div><u></u></div><span></span></div>
     <div class="io"><div><span id="ii"></span><p>Entrate<b id="inc"></b></p></div><div><span id="io"></span><p>Saldo<b id="sal"></b></p></div></div>
    </div>
+   <button id="voice" hidden><span id="vi"></span><span>Registra quello che ho detto a Siri</span></button>
    <div class="card" id="cc"><div class="ch"><h2>Andamento</h2><span id="tip"></span></div><div id="curve"></div></div>
    <div class="card"><div class="ch"><h2>Ultimi 6 mesi</h2><span id="avg"></span></div><div id="bars"></div></div>
    <div class="card"><div class="ch"><h2>Spese fisse</h2><span id="fxs"></span></div><div id="fx"></div></div>
@@ -47,6 +48,20 @@
  <label>Nome<input id="cn" maxlength="40" placeholder="Es. Abbonamenti" autocomplete="off"></label>
  <label>Parole chiave, separate da virgola<input id="ck" maxlength="600" placeholder="netflix, palestra, spotify" autocomplete="off" autocapitalize="off"></label>
  <p class="err" id="ce" role="alert"></p><div id="cols" role="group" aria-label="Colore"></div><div id="ics" role="group" aria-label="Icona"></div><button class="go">Salva</button>
+</form></dialog>
+<dialog id="sd" aria-labelledby="sh"><form id="sf" novalidate>
+ <div class="bar"><button type="button" class="rd" data-x aria-label="Chiudi"></button><h2 id="sh">Aggiungi con Siri</h2><span style="width:44px"></span></div>
+ <p class="soft">Si prepara una volta sola, nell'app Comandi di iPhone.</p>
+ <ol>
+  <li>Apri <b>Comandi</b>, tocca <b>+</b> e chiama il comando <b>Segna spesa</b>.</li>
+  <li>Aggiungi l'azione <b>Richiedi input</b>, tipo Testo, con la domanda "Quanto e per cosa?".</li>
+  <li>Aggiungi l'azione <b>Copia negli appunti</b>.</li>
+  <li>Aggiungi l'azione <b>Apri URL</b> e incolla questo indirizzo:<code id="sl"></code><button type="button" class="big" id="sc">Copia indirizzo</button></li>
+ </ol>
+ <p>Poi di' <b>"Ehi Siri, segna spesa"</b> e rispondi, per esempio, "12 euro e 50 pizza". L'app si apre: tocca il tasto Siri nella Home e poi <b>Incolla</b>.</p>
+ <label>Prova una frase<input id="st" placeholder="ieri 40 euro benzina" autocomplete="off"></label><p id="sr" class="soft" role="status"></p>
+ <label class="chk"><span>Mostra il tasto Siri nella Home</span><input type="checkbox" id="son" class="sw"></label>
+ <button class="go">Fatto</button>
 </form></dialog>
 <div id="ok" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" pathLength="1"/><path d="M25 41l11 11 20-23" pathLength="1"/></svg><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
 <div id="toast" role="status"><span></span><button>Annulla</button></div>
