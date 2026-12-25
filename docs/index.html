@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it" data-t="viola"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pagamenti</title>
+<meta name="description" content="Tieni traccia dei tuoi pagamenti e dividili in categorie.">
+<meta name="theme-color" content="#0d0a17">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pagamenti"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<main>
+ <section id="v0">
+  <div class="top"><button id="prev" class="rd" aria-label="Mese precedente"></button><h1 id="mname"></h1><button id="next" class="rd" aria-label="Mese successivo"></button></div>
+  <div class="grid"><div>
+   <div id="hero"><i></i><i></i><i></i>
+    <div class="hr"><span>Speso nel mese</span><button id="eye" aria-label="Nascondi o mostra gli importi"></button></div>
+    <div id="tot" role="img"></div><p id="cmp"></p>
+    <div id="bud" hidden><div><u></u></div><span></span></div>
+    <div class="io"><div><span id="ii"></span><p>Entrate<b id="inc"></b></p></div><div><span id="io"></span><p>Saldo<b id="sal"></b></p></div></div>
+   </div>
+   <div class="card" id="cc"><div class="ch"><h2>Andamento</h2><span id="tip"></span></div><div id="curve"></div></div>
+   <div class="card"><div class="ch"><h2>Ultimi 6 mesi</h2><span id="avg"></span></div><div id="bars"></div></div>
+   <div class="card"><div class="ch"><h2>Spese fisse</h2><span id="fxs"></span></div><div id="fx"></div></div>
+  </div><div>
+   <div class="card"><div class="ch"><h2>Dove vanno</h2></div><div id="donut"></div><div id="cats"></div></div>
+   <div class="card"><div class="ch"><h2>Ultimi movimenti</h2><button id="all">Vedi tutti</button></div><div id="recent"></div></div>
+  </div></div>
+ </section>
+ <section id="v1" hidden><h1>Movimenti</h1><label class="srch"><span id="is"></span><input id="q" type="search" placeholder="Cerca" aria-label="Cerca un pagamento"></label><div id="flt" class="chips"></div><div id="list"></div></section>
+ <section id="v2" hidden><h1>Categorie</h1><p class="soft">Se la descrizione contiene una parola chiave, il pagamento va lì da solo.</p><div id="cl"></div><div id="ideas"></div></section>
+ <section id="v3" hidden><h1>Impostazioni</h1><div id="set"></div><input id="file" type="file" accept=".json,application/json" hidden></section>
+</main>
+<nav><i></i><button data-v="0">Home</button><button data-v="1">Movimenti</button><button id="add" aria-label="Aggiungi pagamento"></button><button data-v="2">Categorie</button><button data-v="3">Opzioni</button></nav>
+<dialog id="pd" aria-labelledby="pt"><form id="pf" novalidate>
+ <div class="bar"><button type="button" class="rd" data-x aria-label="Chiudi"></button><h2 id="pt"></h2><button type="button" class="rd bad" id="pdel" aria-label="Elimina pagamento"></button></div>
+ <div class="seg"><label><input type="radio" name="s" id="su" checked><span>Uscita</span></label><label><input type="radio" name="s" id="se"><span>Entrata</span></label></div>
+ <div id="amt" role="status" aria-label="Importo"></div><p class="err" id="pe" role="alert"></p>
+ <div class="two"><input id="desc" maxlength="120" placeholder="Per cosa?" aria-label="Descrizione" autocomplete="off" enterkeyhint="done"><input id="date" type="date" aria-label="Data"></div>
+ <div id="pick"></div>
+ <label id="remw" class="chk" hidden><span id="remt"></span><input type="checkbox" id="rem" class="sw"></label>
+ <label id="repw" class="chk"><span id="rept"></span><input type="checkbox" id="rep" class="sw"></label>
+ <div id="pad"></div><button class="go">Salva</button>
+</form></dialog>
+<dialog id="cd" aria-labelledby="ct"><form id="cf" novalidate>
+ <div class="bar"><button type="button" class="rd" data-x aria-label="Chiudi"></button><h2 id="ct"></h2><button type="button" class="rd bad" id="cdel" aria-label="Elimina categoria"></button></div>
+ <div id="prev2"></div>
+ <label>Nome<input id="cn" maxlength="40" placeholder="Es. Abbonamenti" autocomplete="off"></label>
+ <label>Parole chiave, separate da virgola<input id="ck" maxlength="600" placeholder="netflix, palestra, spotify" autocomplete="off" autocapitalize="off"></label>
+ <p class="err" id="ce" role="alert"></p><div id="cols" role="group" aria-label="Colore"></div><div id="ics" role="group" aria-label="Icona"></div><button class="go">Salva</button>
+</form></dialog>
+<div id="ok" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" pathLength="1"/><path d="M25 41l11 11 20-23" pathLength="1"/></svg><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<div id="toast" role="status"><span></span><button>Annulla</button></div>
+<script src="app.js"></script></body></html>
