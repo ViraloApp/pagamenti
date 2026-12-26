@@ -14,32 +14,46 @@
   <div class="grid"><div>
    <div id="hero"><i></i><i></i><i></i>
     <div class="hr"><span>Speso nel mese</span><button id="eye" aria-label="Nascondi o mostra gli importi"></button></div>
-    <div id="tot" role="img"></div><p id="cmp"></p>
+    <div id="tot" class="odo" role="img"></div><p id="cmp"></p>
     <div id="bud" hidden><div><u></u></div><span></span></div>
     <div class="io"><div><span id="ii"></span><p>Entrate<b id="inc"></b></p></div><div><span id="io"></span><p>Saldo<b id="sal"></b></p></div></div>
    </div>
    <button id="voice" hidden><span id="vi"></span><span>Registra quello che ho detto a Siri</span></button>
+   <div id="fre" hidden><h2>Aggiungi al volo</h2><div id="frl"></div></div>
+   <div class="card" id="tcard"><button id="tmain"><span class="ic" id="ti" style="--c:#ffc93c"></span><span>Tesoretto<b id="tb"></b><small id="tg"></small></span></button><button id="tq" class="rd" aria-label="Metti contanti nel Tesoretto"></button><div class="pg" hidden><u></u></div></div>
    <div class="card" id="cc"><div class="ch"><h2>Andamento</h2><span id="tip"></span></div><div id="curve"></div></div>
-   <div class="card"><div class="ch"><h2>Ultimi 6 mesi</h2><span id="avg"></span></div><div id="bars"></div></div>
-   <div class="card"><div class="ch"><h2>Spese fisse</h2><span id="fxs"></span></div><div id="fx"></div></div>
+   <div class="card" id="c6"><div class="ch"><h2>Ultimi 6 mesi</h2><span id="avg"></span></div><div id="bars"></div></div>
+   <div class="card" id="cf2"><div class="ch"><h2>Spese fisse</h2><span id="fxs"></span></div><div id="fx"></div></div>
   </div><div>
-   <div class="card"><div class="ch"><h2>Dove vanno</h2></div><div id="donut"></div><div id="cats"></div></div>
-   <div class="card"><div class="ch"><h2>Ultimi movimenti</h2><button id="all">Vedi tutti</button></div><div id="recent"></div></div>
+   <div class="card" id="cdo"><div class="ch"><h2>Dove vanno</h2></div><div id="donut"></div><div id="cats"></div></div>
+   <div class="card" id="mcard" hidden><div class="ch"><h2>Come hai pagato</h2></div><div id="mbar"></div><div id="ml"></div></div>
+   <div class="card" id="bcard" hidden><div class="ch"><h2>In breve</h2></div><div id="bl" class="tiles"></div></div>
+   <div class="card" id="cre"><div class="ch"><h2>Ultimi movimenti</h2><button id="all">Vedi tutti</button></div><div id="recent"></div></div>
   </div></div>
  </section>
- <section id="v1" hidden><h1>Movimenti</h1><label class="srch"><span id="is"></span><input id="q" type="search" placeholder="Cerca" aria-label="Cerca un pagamento"></label><div id="flt" class="chips"></div><div id="list"></div></section>
- <section id="v2" hidden><h1>Categorie</h1><p class="soft">Se la descrizione contiene una parola chiave, il pagamento va lì da solo.</p><div id="cl"></div><div id="ideas"></div></section>
+ <section id="v1" hidden><h1>Movimenti</h1><label class="srch"><span id="is"></span><input id="q" type="search" placeholder="Cerca" aria-label="Cerca un pagamento"></label><div id="flt" class="chips"></div><div id="mfl" class="md m4" hidden></div><div id="list"></div></section>
+ <section id="v2" hidden><h1>Tesoretto</h1><p class="soft">I contanti che metti via, contati per te.</p>
+  <div id="vault"><svg id="jar" viewBox="0 0 220 214" aria-hidden="true"><defs><clipPath id="jc"><path d="M62 44C38 58 34 72 34 92v74c0 22 14 34 36 34h80c22 0 36-12 36-34V92c0-20-4-34-28-48z"/></clipPath><linearGradient id="go" x2="0" y2="1"><stop stop-color="#ffdc73"/><stop offset="1" stop-color="#f08a24"/></linearGradient></defs>
+   <path class="gl" d="M62 44C38 58 34 72 34 92v74c0 22 14 34 36 34h80c22 0 36-12 36-34V92c0-20-4-34-28-48z"/>
+   <g clip-path="url(#jc)"><g id="lv"><path class="w1" d="M-120 6q30-12 60 0t60 0t60 0t60 0t60 0t60 0t60 0V190H-120z"/><path class="w2" d="M-120 12q30-12 60 0t60 0t60 0t60 0t60 0t60 0t60 0V190H-120z"/><g class="cs"><ellipse cx="72" cy="54" rx="17" ry="7"/><ellipse cx="136" cy="78" rx="19" ry="8"/><ellipse cx="96" cy="112" rx="18" ry="7"/><ellipse cx="152" cy="128" rx="15" ry="6"/></g></g></g>
+   <path class="hi" d="M50 96v58M50 170v5"/><rect class="ld" x="52" y="18" width="116" height="28" rx="10"/><path class="ld2" d="M66 32h88"/>
+   <g class="co"><circle cx="92" cy="24" r="12"/><circle cx="116" cy="24" r="12"/><circle cx="136" cy="24" r="12"/></g></svg>
+   <div id="tt" class="odo" role="img"></div><button id="tgo"></button></div>
+  <div class="acts"><button id="tin" class="go">Metti</button><button id="tou" class="big">Prendi</button><button id="tco" class="big">Conta</button></div>
+  <div id="tm" class="tiles"></div><h2 class="hh">Movimenti</h2><div id="tl"></div></section>
+ <section id="v4" hidden><div class="top" style="justify-content:flex-start;gap:12px"><button id="bk" class="rd" aria-label="Torna a Opzioni"></button><h1 style="font-size:28px">Categorie</h1></div><p class="soft">Se la descrizione contiene una parola chiave, il pagamento va lì da solo.</p><div id="cl"></div><div id="ideas"></div></section>
  <section id="v3" hidden><h1>Impostazioni</h1><div id="set"></div><input id="file" type="file" accept=".json,application/json" hidden></section>
 </main>
-<nav><i></i><button data-v="0">Home</button><button data-v="1">Movimenti</button><button id="add" aria-label="Aggiungi pagamento"></button><button data-v="2">Categorie</button><button data-v="3">Opzioni</button></nav>
+<nav><i></i><button data-v="0">Home</button><button data-v="1">Movimenti</button><button id="add" aria-label="Aggiungi pagamento"></button><button data-v="2">Tesoretto</button><button data-v="3">Opzioni</button></nav>
 <dialog id="pd" aria-labelledby="pt"><form id="pf" novalidate>
- <div class="bar"><button type="button" class="rd" data-x aria-label="Chiudi"></button><h2 id="pt"></h2><button type="button" class="rd bad" id="pdel" aria-label="Elimina pagamento"></button></div>
- <div class="seg"><label><input type="radio" name="s" id="su" checked><span>Uscita</span></label><label><input type="radio" name="s" id="se"><span>Entrata</span></label></div>
+ <div class="bar"><button type="button" class="rd" data-x aria-label="Chiudi"></button><h2 id="pt" class="sr"></h2><div class="seg"><label><input type="radio" name="s" id="su" checked><span id="sut">Uscita</span></label><label><input type="radio" name="s" id="se"><span id="set2">Entrata</span></label></div><button type="button" class="rd bad" id="pdel" aria-label="Elimina pagamento"></button></div>
  <div id="amt" role="status" aria-label="Importo"></div><p class="err" id="pe" role="alert"></p>
  <div class="two"><input id="desc" maxlength="120" placeholder="Per cosa?" aria-label="Descrizione" autocomplete="off" enterkeyhint="done"><input id="date" type="date" aria-label="Data"></div>
- <div id="pick"></div>
- <label id="remw" class="chk" hidden><span id="remt"></span><input type="checkbox" id="rem" class="sw"></label>
- <label id="repw" class="chk"><span id="rept"></span><input type="checkbox" id="rep" class="sw"></label>
+ <fieldset class="seg3 nt" id="mseg" aria-label="Metodo di pagamento"><label><input type="radio" name="m" id="mk"><span><i id="mki"></i>Carta</span></label><label><input type="radio" name="m" id="mc"><span><i id="mci"></i>Contanti</span></label><label><input type="radio" name="m" id="mt"><span><i id="mti"></i>Tesoretto</span></label></fieldset>
+ <p id="th2" class="soft" hidden></p>
+ <div id="pick" class="nt"></div>
+ <label id="remw" class="chk nt" hidden><span id="remt"></span><input type="checkbox" id="rem" class="sw"></label>
+ <div id="repw" class="chk nt"><label id="rept" for="rep"></label><select id="rev" aria-label="Ogni quanto"><option value="1">Ogni mese</option><option value="2">Ogni 2 mesi</option><option value="3">Ogni 3 mesi</option><option value="6">Ogni 6 mesi</option><option value="12">Ogni anno</option></select><input type="checkbox" id="rep" class="sw"></div>
  <div id="pad"></div><button class="go">Salva</button>
 </form></dialog>
 <dialog id="cd" aria-labelledby="ct"><form id="cf" novalidate>
@@ -58,11 +72,15 @@
   <li>Aggiungi l'azione <b>Copia negli appunti</b>.</li>
   <li>Aggiungi l'azione <b>Apri URL</b> e incolla questo indirizzo:<code id="sl"></code><button type="button" class="big" id="sc">Copia indirizzo</button></li>
  </ol>
- <p>Poi di' <b>"Ehi Siri, segna spesa"</b> e rispondi, per esempio, "12 euro e 50 pizza". L'app si apre: tocca il tasto Siri nella Home e poi <b>Incolla</b>.</p>
+ <p>Poi di' <b>"Ehi Siri, segna spesa"</b> e rispondi, per esempio, "12 euro e 50 pizza in contanti" o "metti 50 euro nel Tesoretto". L'app si apre: tocca il tasto Siri nella Home e poi <b>Incolla</b>.</p>
  <label>Prova una frase<input id="st" placeholder="ieri 40 euro benzina" autocomplete="off"></label><p id="sr" class="soft" role="status"></p>
  <label class="chk"><span>Mostra il tasto Siri nella Home</span><input type="checkbox" id="son" class="sw"></label>
  <button class="go">Fatto</button>
 </form></dialog>
+<dialog id="gd" class="sm" aria-labelledby="gh"><form id="gf" novalidate><div class="bar"><button type="button" class="rd" data-x aria-label="Chiudi"></button><h2 id="gh">Obiettivo</h2><span style="width:44px"></span></div>
+ <label>Per cosa<input id="gn" maxlength="40" placeholder="Es. Vacanza" autocomplete="off"></label><label>Quanto ti serve<input id="ga" inputmode="decimal" placeholder="Es. 500" autocomplete="off"></label><p class="err" id="ge" role="alert"></p><button class="go">Salva</button><button type="button" id="gx" class="bad" style="min-height:44px">Togli obiettivo</button></form></dialog>
+<dialog id="nd" aria-labelledby="nh"><form id="nf" novalidate><div class="bar"><button type="button" class="rd" data-x aria-label="Chiudi"></button><h2 id="nh">Conta i contanti</h2><span style="width:44px"></span></div>
+ <p class="soft">Scrivi quanti pezzi hai davvero: il Tesoretto si allinea da solo.</p><div id="nl"></div><div id="nr"><b id="nt"></b><span id="ns" role="status"></span><button class="go">Allinea</button></div></form></dialog>
 <div id="ok" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" pathLength="1"/><path d="M25 41l11 11 20-23" pathLength="1"/></svg><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
 <div id="toast" role="status"><span></span><button>Annulla</button></div>
 <script src="app.js"></script></body></html>
