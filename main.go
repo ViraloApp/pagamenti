@@ -25,7 +25,7 @@ type state map[string]map[string]doc
 
 var (
 	mu   sync.Mutex
-	data = state{"pagamenti": {}, "categorie": {}, "fisse": {}, "impostazioni": {}}
+	data = state{"pagamenti": {}, "categorie": {}, "fisse": {}, "tesoro": {}, "impostazioni": {}}
 	file string
 )
 

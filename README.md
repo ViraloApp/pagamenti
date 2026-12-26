@@ -4,7 +4,9 @@ App per tenere traccia dei pagamenti inseriti a mano, dividerli in categorie e r
 
 - Totale animato, curva del mese, confronto con il mese scorso, ultimi 6 mesi, grafico per categoria
 - Categorie con parole chiave, icona e colore
-- Spese fisse: si registrano da sole ogni mese
+- Metodo di pagamento: carta, contanti o Tesoretto
+- Tesoretto: i contanti messi via, con obiettivo e conta di banconote e monete
+- Spese fisse che si registrano da sole, mensili o annuali
 - Impostazioni: 6 temi, scuro/chiaro/auto, animazioni, budget, valuta, importi nascosti, copie, CSV
 
 ## Dati
