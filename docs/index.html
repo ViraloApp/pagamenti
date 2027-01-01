@@ -21,6 +21,7 @@
    <button id="voice" hidden><span id="vi"></span><span>Registra quello che ho detto a Siri</span></button>
    <div id="fre" hidden><h2>Aggiungi al volo</h2><div id="frl"></div></div>
    <div class="card" id="tcard"><button id="tmain"><span class="ic" id="ti" style="--c:#ffc93c"></span><span>Tesoretto<b id="tb"></b><small id="tg"></small></span></button><button id="tq" class="rd" aria-label="Metti contanti nel Tesoretto"></button><div class="pg" hidden><u></u></div></div>
+   <div class="card" id="kcard" hidden><div class="ch"><h2>Le tue carte</h2><button id="kall">Gestisci</button></div><div id="kl"></div></div>
    <div class="card" id="cc"><div class="ch"><h2>Andamento</h2><span id="tip"></span></div><div id="curve"></div></div>
    <div class="card" id="c6"><div class="ch"><h2>Ultimi 6 mesi</h2><span id="avg"></span></div><div id="bars"></div></div>
    <div class="card" id="cf2"><div class="ch"><h2>Spese fisse</h2><span id="fxs"></span></div><div id="fx"></div></div>
@@ -31,7 +32,7 @@
    <div class="card" id="cre"><div class="ch"><h2>Ultimi movimenti</h2><button id="all">Vedi tutti</button></div><div id="recent"></div></div>
   </div></div>
  </section>
- <section id="v1" hidden><h1>Movimenti</h1><label class="srch"><span id="is"></span><input id="q" type="search" placeholder="Cerca" aria-label="Cerca un pagamento"></label><div id="flt" class="chips"></div><div id="mfl" class="md m4" hidden></div><div id="list"></div></section>
+ <section id="v1" hidden><h1>Movimenti</h1><label class="srch"><span id="is"></span><input id="q" type="search" placeholder="Cerca" aria-label="Cerca un pagamento"></label><div id="flt" class="chips"></div><div id="mfl" class="chips" hidden></div><div id="list"></div></section>
  <section id="v2" hidden><h1>Tesoretto</h1><p class="soft">I contanti che metti via, contati per te.</p>
   <div id="vault"><svg id="jar" viewBox="0 0 220 214" aria-hidden="true"><defs><clipPath id="jc"><path d="M62 44C38 58 34 72 34 92v74c0 22 14 34 36 34h80c22 0 36-12 36-34V92c0-20-4-34-28-48z"/></clipPath><linearGradient id="go" x2="0" y2="1"><stop stop-color="#ffdc73"/><stop offset="1" stop-color="#f08a24"/></linearGradient></defs>
    <path class="gl" d="M62 44C38 58 34 72 34 92v74c0 22 14 34 36 34h80c22 0 36-12 36-34V92c0-20-4-34-28-48z"/>
@@ -41,6 +42,7 @@
    <div id="tt" class="odo" role="img"></div><button id="tgo"></button></div>
   <div class="acts"><button id="tin" class="go">Metti</button><button id="tou" class="big">Prendi</button><button id="tco" class="big">Conta</button></div>
   <div id="tm" class="tiles"></div><h2 class="hh">Movimenti</h2><div id="tl"></div></section>
+ <section id="v5" hidden><div class="top" style="justify-content:flex-start;gap:12px"><button id="bk2" class="rd" aria-label="Torna a Opzioni"></button><h1 style="font-size:28px">Carte e conti</h1></div><p class="soft">Scrivi solo il nome e, se vuoi, il saldo. Mai il numero della carta.</p><div id="cal"></div><div id="kid"></div></section>
  <section id="v4" hidden><div class="top" style="justify-content:flex-start;gap:12px"><button id="bk" class="rd" aria-label="Torna a Opzioni"></button><h1 style="font-size:28px">Categorie</h1></div><p class="soft">Se la descrizione contiene una parola chiave, il pagamento va lì da solo.</p><div id="cl"></div><div id="ideas"></div></section>
  <section id="v3" hidden><h1>Impostazioni</h1><div id="set"></div><input id="file" type="file" accept=".json,application/json" hidden></section>
 </main>
@@ -49,7 +51,7 @@
  <div class="bar"><button type="button" class="rd" data-x aria-label="Chiudi"></button><h2 id="pt" class="sr"></h2><div class="seg"><label><input type="radio" name="s" id="su" checked><span id="sut">Uscita</span></label><label><input type="radio" name="s" id="se"><span id="set2">Entrata</span></label></div><button type="button" class="rd bad" id="pdel" aria-label="Elimina pagamento"></button></div>
  <div id="amt" role="status" aria-label="Importo"></div><p class="err" id="pe" role="alert"></p>
  <div class="two"><input id="desc" maxlength="120" placeholder="Per cosa?" aria-label="Descrizione" autocomplete="off" enterkeyhint="done"><input id="date" type="date" aria-label="Data"></div>
- <fieldset class="seg3 nt" id="mseg" aria-label="Metodo di pagamento"><label><input type="radio" name="m" id="mk"><span><i id="mki"></i>Carta</span></label><label><input type="radio" name="m" id="mc"><span><i id="mci"></i>Contanti</span></label><label><input type="radio" name="m" id="mt"><span><i id="mti"></i>Tesoretto</span></label></fieldset>
+ <div id="mseg" class="nt" role="group" aria-label="Metodo di pagamento"></div>
  <p id="th2" class="soft" hidden></p>
  <div id="pick" class="nt"></div>
  <label id="remw" class="chk nt" hidden><span id="remt"></span><input type="checkbox" id="rem" class="sw"></label>
@@ -77,6 +79,9 @@
  <label class="chk"><span>Mostra il tasto Siri nella Home</span><input type="checkbox" id="son" class="sw"></label>
  <button class="go">Fatto</button>
 </form></dialog>
+<dialog id="kd" aria-labelledby="kh"><form id="kf" novalidate><div class="bar"><button type="button" class="rd" data-x aria-label="Chiudi"></button><h2 id="kh"></h2><button type="button" class="rd bad" id="kdel" aria-label="Elimina carta"></button></div>
+ <div id="kp" class="cc"></div><label>Nome<input id="kn" maxlength="30" placeholder="Es. Revolut" autocomplete="off"></label><label>Saldo attuale, se vuoi<input id="kb" inputmode="decimal" placeholder="Es. 120,50" autocomplete="off"></label>
+ <p class="soft">Se scrivi il saldo, l'app lo aggiorna con i pagamenti che aggiungi da ora. Dopo una ricarica, torna qui e correggilo.</p><p class="err" id="ke" role="alert"></p><div id="kcol" role="group" aria-label="Colore"></div><button class="go">Salva</button></form></dialog>
 <dialog id="gd" class="sm" aria-labelledby="gh"><form id="gf" novalidate><div class="bar"><button type="button" class="rd" data-x aria-label="Chiudi"></button><h2 id="gh">Obiettivo</h2><span style="width:44px"></span></div>
  <label>Per cosa<input id="gn" maxlength="40" placeholder="Es. Vacanza" autocomplete="off"></label><label>Quanto ti serve<input id="ga" inputmode="decimal" placeholder="Es. 500" autocomplete="off"></label><p class="err" id="ge" role="alert"></p><button class="go">Salva</button><button type="button" id="gx" class="bad" style="min-height:44px">Togli obiettivo</button></form></dialog>
 <dialog id="nd" aria-labelledby="nh"><form id="nf" novalidate><div class="bar"><button type="button" class="rd" data-x aria-label="Chiudi"></button><h2 id="nh">Conta i contanti</h2><span style="width:44px"></span></div>
